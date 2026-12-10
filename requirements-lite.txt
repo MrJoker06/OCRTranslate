@@ -1,0 +1,5 @@
+ctranslate2==4.9.1
+sentencepiece==0.2.3
+Pillow==13.0.0
+pypdfium2==5.13.0
+numpy==2.3.5

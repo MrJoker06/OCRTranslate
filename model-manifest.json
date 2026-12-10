@@ -1,0 +1,86 @@
+[
+  {
+    "asset": "rapidocr/PP-OCRv6_det_small.onnx",
+    "bytes": 9929594,
+    "sha256": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+    "source": "RapidAI / RapidOCR 3.10.0"
+  },
+  {
+    "asset": "rapidocr/PP-OCRv6_rec_small.onnx",
+    "bytes": 21234383,
+    "sha256": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+    "source": "RapidAI / RapidOCR 3.10.0"
+  },
+  {
+    "asset": "rapidocr/ch_ppocr_mobile_v2.0_cls_mobile.onnx",
+    "bytes": 585532,
+    "sha256": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+    "source": "RapidAI / RapidOCR 3.10.0"
+  },
+  {
+    "asset": "rapidocr/korean_PP-OCRv5_rec_mobile.onnx",
+    "bytes": 13488748,
+    "sha256": "cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b",
+    "source": "RapidAI / RapidOCR 3.10.0"
+  },
+  {
+    "asset": "tessdata/chi_sim.traineddata",
+    "bytes": 2469156,
+    "sha256": "a5fcb6f0db1e1d6d8522f39db4e848f05984669172e584e8d76b6b3141e1f730",
+    "source": "Tesseract tessdata_fast 4.1.0"
+  },
+  {
+    "asset": "tessdata/eng.traineddata",
+    "bytes": 4113088,
+    "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "source": "Tesseract tessdata_fast 4.1.0"
+  },
+  {
+    "asset": "tessdata/fra.traineddata",
+    "bytes": 1130365,
+    "sha256": "ced037562e8c80c13122dece28dd477d399af80911a28791a66a63ac1e3445ca",
+    "source": "Tesseract tessdata_fast 4.1.0"
+  },
+  {
+    "asset": "tessdata/jpn.traineddata",
+    "bytes": 2471260,
+    "sha256": "1f5de9236d2e85f5fdf4b3c500f2d4926f8d9449f28f5394472d9e8d83b91b4d",
+    "source": "Tesseract tessdata_fast 4.1.0"
+  },
+  {
+    "asset": "tessdata/kor.traineddata",
+    "bytes": 1677415,
+    "sha256": "6b85e11d9bbf07863b97b3523b1b112844c43e713df8b66418a081fd1060b3b2",
+    "source": "Tesseract tessdata_fast 4.1.0"
+  },
+  {
+    "asset": "m2m100/LICENSE",
+    "bytes": 1086,
+    "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+    "source": "mydubber-org/m2m100-418M-ct2-int8 (71ff251591f41fa743595db5577a144460d77296)"
+  },
+  {
+    "asset": "m2m100/config.json",
+    "bytes": 233,
+    "sha256": "72901fbd8abd89fb5cf4a388f26fc681f5c4c58a1e1a88b30b879f107270e7ee",
+    "source": "mydubber-org/m2m100-418M-ct2-int8 (71ff251591f41fa743595db5577a144460d77296)"
+  },
+  {
+    "asset": "m2m100/model.bin",
+    "bytes": 490667752,
+    "sha256": "590e9c7e229e84de8affe7b15487660a286d3d76e44a4ca10e33099b198d9a76",
+    "source": "mydubber-org/m2m100-418M-ct2-int8 (71ff251591f41fa743595db5577a144460d77296)"
+  },
+  {
+    "asset": "m2m100/sentencepiece.bpe.model",
+    "bytes": 2423393,
+    "sha256": "d8f7c76ed2a5e0822be39f0a4f95a55eb19c78f4593ce609e2edbc2aea4d380a",
+    "source": "mydubber-org/m2m100-418M-ct2-int8 (71ff251591f41fa743595db5577a144460d77296)"
+  },
+  {
+    "asset": "m2m100/shared_vocabulary.json",
+    "bytes": 2924622,
+    "sha256": "18916ac68f9ac8fbd5250ca603dcb3861aac8672924d93a8dadc82eb3147f941",
+    "source": "mydubber-org/m2m100-418M-ct2-int8 (71ff251591f41fa743595db5577a144460d77296)"
+  }
+]
