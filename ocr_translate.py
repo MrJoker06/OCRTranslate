@@ -201,7 +201,7 @@ class Translation:
         import ctranslate2
         import sentencepiece
 
-        self.tokenizer = sentencepiece.SentencePieceProcessor(model_file=str(source_file))
+        self.tokenizer = sentencepiece.SentencePieceProcessor(model_proto=source_file.read_bytes())
         self.engine = ctranslate2.Translator(
             str(directory), device="cpu", compute_type="int8",
             inter_threads=1, intra_threads=threads,
