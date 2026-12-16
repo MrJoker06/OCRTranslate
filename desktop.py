@@ -24,6 +24,7 @@ INK = "#182538"
 MUTED = "#486078"
 ACCENT = "#1c5b88"
 INPUT_HINT = "可输入或粘贴文字，也可以框选屏幕。文件请在文档模式打开。"
+APP_DIR = Path(sys.executable).parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parent
 
 
 class Desktop:
@@ -82,15 +83,17 @@ class Desktop:
         layout = ttk.Frame(self.mount, padding=(24, 20, 24, 18))
         layout.pack(fill="both", expand=True)
         layout.columnconfigure(0, weight=1)
-        layout.rowconfigure(4, weight=1)
+        layout.rowconfigure(5, weight=1)
 
         title = ttk.Frame(layout)
         title.grid(row=0, column=0, sticky="ew", pady=(0, 15))
         ttk.Label(title, text="离线 OCR 与翻译", font=self.title_font).pack(side="left")
         ttk.Label(title, text=f"本地 CPU  ·  {profile} GB 配置", foreground=MUTED).pack(side="right")
 
+        self._notice_bar(layout)
+
         source_bar = ttk.Frame(layout)
-        source_bar.grid(row=1, column=0, sticky="ew", pady=(0, 12))
+        source_bar.grid(row=2, column=0, sticky="ew", pady=(0, 12))
         self.screen_button = ttk.Button(source_bar, text="框选屏幕…", command=self.select_screen)
         self.screen_button.pack(side="left", padx=(8, 0))
         self.clear_button = ttk.Button(source_bar, text="清除", command=self.clear)
@@ -99,7 +102,7 @@ class Desktop:
                   anchor="w").pack(side="left", fill="x", expand=True)
 
         toolbar = ttk.Frame(layout)
-        toolbar.grid(row=2, column=0, sticky="ew")
+        toolbar.grid(row=3, column=0, sticky="ew")
         choices = tuple(LANGUAGES.values())
         ttk.Label(toolbar, text="源语言").pack(side="left", padx=(0, 5))
         self.source_box = ttk.Combobox(toolbar, state="readonly", values=choices, width=9,
@@ -121,10 +124,10 @@ class Desktop:
             box.bind("<<ComboboxSelected>>", self.language_changed)
 
         ttk.Label(layout, textvariable=self.route, foreground=MUTED).grid(
-            row=3, column=0, sticky="w", pady=(7, 8),
+            row=4, column=0, sticky="w", pady=(7, 8),
         )
         panes = ttk.Frame(layout)
-        panes.grid(row=4, column=0, sticky="nsew")
+        panes.grid(row=5, column=0, sticky="nsew")
         panes.columnconfigure((0, 1), weight=1, uniform="panes")
         panes.rowconfigure(0, weight=1)
 
@@ -134,7 +137,7 @@ class Desktop:
         self.left.bind("<<Modified>>", self.text_changed)
 
         footer = ttk.Frame(layout)
-        footer.grid(row=5, column=0, sticky="ew", pady=(11, 0))
+        footer.grid(row=6, column=0, sticky="ew", pady=(11, 0))
         ttk.Label(footer, textvariable=self.status, foreground=MUTED).pack(side="left")
         self.progress = ttk.Progressbar(footer, mode="indeterminate", length=85)
         self.save_button = ttk.Button(footer, text="保存结果…", command=self.save, state="disabled")
@@ -143,6 +146,59 @@ class Desktop:
         self.stop_button.pack(side="right", padx=(0, 8))
         root.bind("<Control-Shift-S>", self.select_screen)
         root.bind("<Control-Return>", self.start)
+
+    def _notice_bar(self, parent):
+        background = "#e0edf7"
+        normal_padding = parent.cget("padding")
+        bar = tk.Frame(parent, bg=background, padx=12, pady=8)
+        bar.grid(row=1, column=0, sticky="ew", pady=(0, 12))
+        bar.columnconfigure(1, weight=1)
+        label = tk.Label(bar, text="使用提示", font=self.heading_font, bg=background, fg=ACCENT,
+                         padx=0, pady=0, borderwidth=0)
+        label.grid(row=0, column=0, padx=(0, 12))
+        text = tk.Text(bar, font=self.body_font, bg=background, fg=INK, width=1, height=1,
+                       wrap="char", borderwidth=0, highlightthickness=0, state="disabled")
+        text.grid(row=0, column=1, sticky="ew")
+        scroll = ttk.Scrollbar(bar, orient="vertical", command=text.yview)
+        text.configure(yscrollcommand=scroll.set)
+
+        def fit(_event=None):
+            if text.winfo_width() <= 1 or not bar.winfo_manager():
+                return
+            # Keep both editors usable in short windows with large system fonts.
+            compact = parent.winfo_height() < 21 * self.body_font.metrics("linespace")
+            parent.configure(padding=(24, 4) if compact else normal_padding)
+            bar.configure(pady=4 if compact else 8)
+            limit = 1 if compact else 3
+            lines = text.count("1.0", "end", "displaylines")[0]
+            text.configure(height=min(limit, lines))
+            label.grid_configure(sticky="w" if compact else "nw")
+            if lines > limit:
+                scroll.grid(row=0, column=2, sticky="ns", padx=(8, 0))
+            else:
+                scroll.grid_remove()
+
+        def refresh(event=None):
+            if event is not None and event.widget is not self.root:
+                return
+            try:
+                value = (APP_DIR / "使用提示.txt").read_text(encoding="utf-8-sig").strip()
+            except (OSError, UnicodeError):
+                value = ""
+            if not value:
+                bar.grid_remove()
+                parent.configure(padding=normal_padding)
+                return
+            bar.grid()
+            if value != text.get("1.0", "end-1c"):
+                self._replace(text, value)
+                text.yview_moveto(0)
+            fit()
+
+        parent.bind("<Configure>", fit)
+        text.bind("<Configure>", fit)
+        self.root.bind("<FocusIn>", refresh, add="+")
+        refresh()
 
     def _pane(self, parent, column, label, editable):
         frame = tk.Frame(parent, background=PANEL, highlightthickness=1, highlightbackground="#d1dce6")
@@ -534,7 +590,7 @@ def create_workspaces(root, assets, profile, *, dialogs=True, settings=None, run
     lock = threading.Lock()
     basic = Desktop(root, assets, profile, dialogs=dialogs, mount=basic_frame, model_lock=lock)
     documents = DocumentPane(doc_frame, root, basic.pipeline, lock)
-    default_runtime = (Path(sys.executable).parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parent) / "tools" / "llama-cpu"
+    default_runtime = APP_DIR / "tools" / "llama-cpu"
     manager = EngineChoice(runtime or default_runtime, settings=settings, threads=basic.pipeline.threads)
     basic.pipeline.choice = manager
     def refresh_outputs():

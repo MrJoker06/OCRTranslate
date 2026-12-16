@@ -1,0 +1,6 @@
+/.build/
+/dist/
+/Build.local.psd1
+/wheelhouse/
+/prepared-assets/
+__pycache__/

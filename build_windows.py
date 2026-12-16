@@ -193,6 +193,7 @@ def build(profile, source_models, output_directory, tesseract, llama_archive):
         shutil.copytree(stage / "frozen" / "OCRTranslate", layout, dirs_exist_ok=True)
         shutil.copytree(ROOT / "fixtures", layout / "samples")
         shutil.copy2(ROOT / "运行说明.md", layout)
+        shutil.copy2(ROOT / "使用提示.txt", layout)
         executable = layout / "OCRTranslate.exe"
         cli = layout / "OCRTranslateCLI.exe"
         ensure_win64_pe(executable, subsystem=2)
